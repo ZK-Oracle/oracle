@@ -1,0 +1,54 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ZKOracle · Policy lab</title>
+<style>
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 78% 0%,#201737,transparent 47%),#080910;color:#f2f0ff;font:16px Arial;margin:0}main{max-width:1110px;width:91%;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:27px 0;border-bottom:1px solid #373344;font-size:23px;letter-spacing:-1px}small,label{font:12px monospace;color:#bfa9ff;letter-spacing:.5px}h1{font-size:clamp(40px,6vw,77px);font-weight:500;letter-spacing:-.064em;line-height:1;margin:55px 0 18px}em{font-family:Georgia;color:#b59afa}p{color:#b2adbf;line-height:1.55;max-width:720px}section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0}article{padding:clamp(17px,3vw,32px);border-radius:17px;background:#12131dcc;border:1px solid #353244;min-width:0}pre{font:clamp(12px,1.4vw,16px)/1.7 monospace;white-space:pre-wrap;color:#e2dff0;margin:24px 0}b{color:#b9a2ff}input{width:100%;padding:13px 7px;font:16px monospace;background:#090910;color:white;border:1px solid #39334b;border-radius:7px;margin:9px 0 19px}button{background:#201e2e;color:white;border:1px solid #403855;font:14px Arial;border-radius:8px;cursor:pointer;padding:13px}button:hover{border-color:#bea7ff}button:disabled{opacity:.45;cursor:default}#run{background:#c2adff;color:#10091f;width:100%;font-weight:bold}#ans{font-size:53px;letter-spacing:-3px;margin:23px 0}#digest{font:12px/1.5 monospace;color:#b5a3f8;overflow-wrap:anywhere;min-height:44px;margin:10px 0}.out{min-height:51px;border-top:1px solid #342e45;padding:14px 0;color:#bfbacc}footer{padding-bottom:35px;font-size:13px;color:#9d97ad;line-height:1.7}a{color:#c2adff}details{border-top:1px solid #333044;padding:18px 0}summary{cursor:pointer}#message{font-size:14px;min-height:44px}svg{vertical-align:middle;margin-right:7px}@media(max-width:740px){section{grid-template-columns:1fr}header{font-size:19px}.row{gap:7px}small,label{font-size:10px}button{padding:11px}}
+body{background:#0b0d0c;color:#f0f7f3;font:15px/1.65 ui-monospace,monospace}header,details,.out{border-color:#2c3731}small,label,b,a,em,#digest{color:#54efb2}em{font:inherit}h1{letter-spacing:-.045em;font-size:clamp(30px,4vw,55px)}article,input,button{background:#141816;border-radius:0;border-color:#344239}button{font-family:inherit}button:hover{border-color:#54efb2}input{background:#090e0b;min-width:0}#run{background:#54efb2;color:#0b0d0c}footer,p,pre,.out{color:#b1beb7}header{font:700 20px monospace;color:#54efb2}header a{text-decoration:none}.row label{min-width:0}a:hover{text-decoration:underline}
+</style>
+<main><header><div>◈ ORACLE</div><small>PROOF LAB / 0.3.0</small></header>
+<h1>Four readings.<br><em>One public answer.</em></h1><p>Does the second-smallest reading reach 100? Generate a proof in your browser, then change the answer and see whether the same proof still verifies.</p>
+<section><article><div class=row><small>01 / POLICY</small><small>reserve.zko</small></div>
+<pre><b>oracle</b> ReserveCheck
+<b>private</b> readings[4]
+<b>let</b> midpoint = lower_median(readings)
+<b>let</b> enough = midpoint &gt;= 100
+<b>reveal</b> enough</pre>
+<form id="form"><div class=row id="fields"></div>
+<button id="run">Generate & verify proof ↗</button></form>
+<p>Use synthetic integers from 0 to 1 billion. Inputs stay in this tab. The policy is precompiled. Use the CLI to write another one.</p></article>
+<article aria-live=polite><small>02 / PUBLIC OUTPUT</small><div id=ans>—</div><small>SALTED COMMITMENT</small><div id=digest>Awaiting proof</div>
+<div class="row out">Groth16 verification <b id=status>Ready</b></div><div class=row><button id=flip disabled>Flip answer</button><button id=export disabled>Export proof ↓</button></div><p id=message>The proof exposes the answer and a commitment. The four readings and median stay out of the export.</p></article></section>
+<details open><summary>What this proves</summary><p>The verifier checks that four bounded integers with the published commitment produce the displayed answer. False is a valid answer. A rejected proof means the claim did not verify. This local demo has no authenticated publisher, trusted time source or deployed Solana program.</p></details>
+<details><summary>Solana transaction experiment</summary><p>The companion CLI measures a v0 message with a signed transaction, two application accounts and a 369-byte instruction. Its placeholder program performs no onchain verification. The CLI checks an ML-DSA-65 envelope separately. This browser view tests only the classical proof.</p></details>
+<footer>Experimental · Single-machine setup · No real funds or private data.<br>Uses <a href="https://www.npmjs.com/package/snarkjs/v/0.8.1">snarkjs 0.8.1</a> and <a href="https://www.npmjs.com/package/circomlib/v/2.0.5">circomlib 2.0.5</a> under GPL-3.0. Source and build instructions in the companion package.</footer></main>
+<script>/*ENGINE*/</script>
+<script>
+if(location.protocol.startsWith('http'))document.querySelector('header div').innerHTML='<a href="./">← ORACLE</a>'
+const $=id=>document.getElementById(id),values=[109,104,120,98]
+$('fields').innerHTML=values.map((x,i)=>'<label>'+('ABCD'[i])+'<input required type=number min=0 max=1000000000 step=1 value="'+x+'"></label>').join('')
+const vk=/*VK*/null
+const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+let bundle,flipped=false
+function lock(b){for(let x of $('form').elements)x.disabled=b;$('flip').disabled=b||!bundle;$('export').disabled=b||!bundle||flipped}
+function reset(){$('status').style.color='';bundle=null;flipped=false;$('ans').textContent='—';$('status').textContent='Ready';$('digest').textContent='Awaiting proof';$('message').textContent='Generate a new proof for these readings.';$('flip').textContent='Flip answer';lock(false)}
+$('form').oninput=reset
+async function verify(){
+ const publicSignals=[...bundle.publicSignals]
+ if(flipped)publicSignals[0]=String(1-Number(publicSignals[0]))
+ const ok=await snarkjs.groth16.verify(vk,publicSignals,bundle.proof)
+ $('ans').textContent=publicSignals[0]==='1'?'True':'False'
+ $('digest').textContent=publicSignals[1]
+ $('status').textContent=ok?'Verified':'Rejected'
+ $('status').style.color=ok?'#84edbf':'#ff9b93'
+ $('flip').textContent=flipped?'Restore answer':'Flip answer'
+ $('message').textContent=ok?'The proof matches this answer and this commitment.':'The answer changed but the proof stayed the same.'
+}
+async function attempt(fn){lock(true);try{await fn()}catch(e){reset();$('status').textContent='Error';$('message').textContent=e.message}finally{lock(false)}}
+$('form').onsubmit=e=>{e.preventDefault();reset();attempt(async()=>{
+ $('status').textContent='Proving…'
+ const values=[...document.querySelectorAll('input')].map(x=>x.valueAsNumber)
+ const salt=crypto.getRandomValues(new Uint8Array(24)).reduce((v,b)=>v*256n+BigInt(b),0n).toString()
+ bundle=await snarkjs.groth16.fullProve({values,salt},unpack('WASM_B64'),unpack('ZKEY_B64'),undefined,undefined,{singleThread:true})
+ await verify()
+})}
+$('flip').onclick=()=>attempt(async()=>{flipped=!flipped;await verify()})
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(bundle)],{type:'application/json'}));a.download='policy-proof.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+</script>

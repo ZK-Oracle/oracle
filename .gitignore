@@ -1,0 +1,11 @@
+node_modules/
+.build.*/
+local-pin.json
+receipt.json
+*.sqlite*
+*.db*
+*.key
+.env*
+*.tgz
+!vendor/*.tgz
+ZKOracle-Playground.html

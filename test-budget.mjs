@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {compile} from './src/compiler.mjs';
+const src=fs.readFileSync('examples/solana.zko','utf8');
+assert.equal(compile(src).target.headroom,33);
+assert.equal(compile(src.replace('640','607')).target.headroom,0);
+assert.throws(()=>compile(src.replace('640','606')),/exceeded by 1 /);
+assert.throws(()=>compile(src.replace('offchain','inline')),/3916/);
+assert.throws(()=>compile(src.replace('640','1233')),/1232/);
+console.log('Budget checks passed');

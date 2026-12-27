@@ -1,0 +1,63 @@
+{
+  "name": "@zkoracle/oracle",
+  "version": "0.5.0",
+  "description": "Oracle • Agent policies, private predicates and unsigned chain requests",
+  "scripts": {
+    "test": "node test-passport.mjs && node test-fleet.mjs && node test-language.mjs && node test-scenario.mjs && npm run types && npm run check && node test-budget.mjs && node src/oracle-budget.mjs && node test-mcp.mjs && node test-agent.mjs && node demo.mjs",
+    "demo": "node agents/demo.mjs",
+    "zko": "node src/cli.mjs",
+    "agent": "node agents/stdio.mjs",
+    "check": "node src/oracle.mjs check examples/compute.oracle",
+    "types": "tsc --noEmit --types node --module nodenext --skipLibCheck agents/example.mts",
+    "scenario": "node agents/scenario.mjs",
+    "compare": "node compare.mjs",
+    "devnet": "node devnet.mjs",
+    "lean": "lean -DwarningAsError=true formal/Gate.lean",
+    "passport": "node src/passport-cli.mjs"
+  },
+  "keywords": [
+    "solana",
+    "zero-knowledge",
+    "agent",
+    "mcp"
+  ],
+  "author": "ZKOracle contributors",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@noble/post-quantum": "0.8.1",
+    "@solana/web3.js": "1.98.4",
+    "circom2": "0.2.23",
+    "circomlib": "2.0.5",
+    "snarkjs": "0.8.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./budget": "./src/oracle-budget.mjs"
+  },
+  "files": [
+    "artifacts",
+    "circuits",
+    "examples",
+    "src",
+    "docs",
+    "agents",
+    "vendor",
+    "setup.sh",
+    "DESIGN.md",
+    "SECURITY.md",
+    "NOTICE.md",
+    "python",
+    "formal",
+    "devnet.mjs",
+    "compare.mjs",
+    "lean-toolchain"
+  ],
+  "bin": {
+    "oracle": "src/oracle.mjs"
+  }
+}
