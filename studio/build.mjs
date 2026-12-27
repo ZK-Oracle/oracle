@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+const read=p=>fs.readFileSync(p,'utf8');
+const out=process.argv[2];
+if(!out)throw Error('supply destination directory');
+fs.mkdirSync(out,{recursive:true});
+for(const p of ['policy.wasm','final.zkey','vk.json'])fs.copyFileSync('artifacts/'+p,out+'/'+p);
+for(const p of ['index.html','app.mjs','style.css'])fs.copyFileSync('studio/'+p,out+'/'+p);
+fs.copyFileSync('node_modules/snarkjs/build/snarkjs.min.js',out+'/snark.min.js');
+for(const p of ['docs/results.json','docs/simulation.json','formal/Gate.lean','docs/ZKOracle-002.md','src/evidence.mjs'])fs.copyFileSync(p,out+'/'+p.split('/').pop());
+const presets=Object.fromEntries(['reserve','band','quorum'].map(x=>[x,read('examples/'+x+'.zko')]));
+const compiler=read('src/compiler.mjs').split('const limits=')[1].replace('export function compile','export async function compile').replace(/const digest=.*;/,"const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify([lines.map(l=>l.s),circuit])))),x=>x.toString(16).padStart(2,'0')).join('');");
+fs.writeFileSync(out+'/compiler.mjs','export const presets='+JSON.stringify(presets)+', pin='+JSON.stringify(read('artifacts/program.id'))+';\nconst base='+JSON.stringify(read('circuits/base.circom'))+';\nfunction budget(){throw Error("Use Node CLI for transaction targets")}\nconst limits='+compiler);
+fs.writeFileSync(out+'/model.mjs',read('src/oracle-budget.mjs').split('if(process.argv')[0].replace(/^import .*$/gm,''));

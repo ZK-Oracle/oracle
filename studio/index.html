@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oracle Studio · ZKOracle</title><link rel="stylesheet" href="style.css"><script defer src="snark.min.js"></script><script type="module" src="app.mjs"></script></head>
+<body><header><a href="../">◉ &nbsp; Oracle</a><nav><a href="#bench">Observatory</a><a href="#proof">Evidence</a><a href="#pq">Quantum lab</a></nav></header>
+<main><div class="hero"><div><small>01 / POLICY WORKBENCH</small><h1>Studio<span>.</span></h1>Write a rule. See what an agent can prove.</div><div class="orb" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+<section><div><label>Policy registry &nbsp;<select id="preset"><option value="reserve">ReserveCheck</option><option value="band">SafeBand</option><option value="quorum">Quorum</option></select></label>
+<textarea id="code" aria-label="Oracle predicate" spellcheck="false" maxlength="5000"></textarea>
+<div class="row"><button id="run">Compile & run</button><button id="share">Copy code link</button></div>
+<p id="hint">Links include all code and comments. Keep secrets out.</p></div>
+<div><label for="values">Four private readings</label><input id="values" value="99, 100, 101, 130">
+<output id="result" aria-live="polite">Ready</output><p id="digest"></p>
+<div class="row"><button id="prove" disabled>Prove & verify</button><button id="save" disabled>Export proof</button></div>
+<p id="meter"></p><details><summary>Generated Circom</summary><pre id="circuit"></pre></details></div></section>
+<section id="proof"><div><small>02 / PROOF EXPLORER</small><h2>Check a receipt</h2><p>Only ReserveCheck has a bundled Groth16 key. Other rules compile and run locally. A valid proof can have a false result. Receipts contain a commitment and result, excluding the readings and salt.</p>
+<label>Open a Studio JSON proof<input type="file" id="file" accept=".json"></label><button id="flip" disabled>Test a flipped result</button><output id="checked" aria-live="polite"></output></div>
+<div><small>03 / AGENT EVIDENCE</small><h2>What is proved?</h2><p>Three Lean theorems cover a single reservation step. Select a scope to see what a cautious agent should flag.</p>
+<select id="scope" aria-label="Evidence scope"><option>Deployed program</option><option>Reservation model</option></select><pre id="gaps"></pre><a href="Gate.lean" download>Lean model ↓</a> · <a href="ZKOracle-002.md" download>Research note 002 ↓</a></div></section>
+<section id="bench"><div><small>04 / OBSERVATORY</small><h2>12,288 matches</h2><p>Interpreter vs Circom WASM witness output. Each predicate ran on 4,096 combinations. A release snapshot, reproducible with npm run compare.</p><pre id="stats"></pre><a href="results.json">Raw data ↗</a></div>
+<div><small>SOLANA / DEVNET</small><h2>150 CU</h2><p>Unsigned 217-byte v0 System Program transfer at slot 537560743. The RPC simulated the transfer only. The agent gate ran locally. No payment was broadcast.</p><a href="simulation.json">Simulation log ↗</a></div></section>
+<section id="pq"><div><small>05 / QUANTUM LAB</small><h2>Can it fit?</h2><p>Explore an experimental inline ML-DSA-44 layout. Each signer adds a 1,312-byte key and 2,420-byte signature plus two tag bytes. Two non-signer accounts and one instruction. This estimates bytes only. Groth16 remains a classical proof.</p></div>
+<div><label>Hypothetical byte limit <select id="cap"><option>1232</option><option>4096</option><option selected>8192</option></select></label>
+<label>Signers <span id="n"></span><input type="range" id="signers" min="1" max="6" value="2"></label><label>Instruction data <span id="d"></span><input type="range" id="data" min="0" max="2048" value="369"></label><output id="size"></output></div></section>
+<footer>Oracle 0.5.0 · Local research preview · <a href="../downloads/ZKOracle-GitHub-v0.5.0.zip">Developer kit ↓</a></footer></main></body></html>
