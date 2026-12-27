@@ -1,0 +1,6 @@
+target solana_v0 bytes 640 signature offchain
+oracle ReserveCheck
+private readings[4]
+let midpoint = lower_median(readings)
+let enough = midpoint >= 100
+reveal enough

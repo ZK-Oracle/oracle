@@ -1,0 +1,7 @@
+oracle SafeBand
+private prices[4]
+let price = lower_median(prices)
+let floor = price >= 95
+let ceiling = price < 110
+let within = floor and ceiling
+reveal within

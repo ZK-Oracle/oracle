@@ -1,0 +1,10 @@
+oracle Quorum
+private readings[4]
+let votes = count_at_least(readings, 100)
+let exactly_two = votes == 2
+let nonempty = votes != 0
+let below = votes < 2
+let quorum = not below
+let large = quorum and nonempty
+let accepted = exactly_two or large
+reveal accepted

@@ -1,0 +1,13 @@
+agent ComputeBuyer
+network solana-devnet
+from 5osvdNVEFy1kVQaeRZCZWYQtoiFsb35QTyUSDPsBdJ5B
+to FPfBvv6FuM5cc6sM9KZg6UJpAZhigydmwVRaNFKu39fB
+limit 50000 lamports
+daily 80000 lamports
+ttl 120
+# A synthetic example. The public threshold is part of the program.
+oracle ReserveCheck
+private readings[4]
+let midpoint = lower_median(readings)
+let enough = midpoint >= 100
+reveal enough

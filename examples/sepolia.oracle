@@ -1,0 +1,13 @@
+agent ComputeBuyer
+network ethereum-sepolia
+from 0x1111111111111111111111111111111111111111
+to 0x2222222222222222222222222222222222222222
+limit 50000 wei
+daily 80000 wei
+ttl 120
+# A synthetic example. The public threshold is part of the program.
+oracle ReserveCheck
+private readings[4]
+let midpoint = lower_median(readings)
+let enough = midpoint >= 100
+reveal enough
