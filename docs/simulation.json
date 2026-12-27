@@ -1,0 +1,15 @@
+{
+  "rpc": "https://api.devnet.solana.com",
+  "method": "simulateTransaction",
+  "signed": false,
+  "submitted": false,
+  "localGate": "accepted",
+  "bytes": 217,
+  "slot": 537560743,
+  "err": null,
+  "units": 150,
+  "logs": [
+    "Program 11111111111111111111111111111111 invoke [1]",
+    "Program 11111111111111111111111111111111 success"
+  ]
+}

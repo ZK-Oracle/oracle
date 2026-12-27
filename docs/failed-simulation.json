@@ -1,0 +1,12 @@
+{
+  "rpc": "https://api.devnet.solana.com",
+  "method": "simulateTransaction",
+  "signed": false,
+  "submitted": false,
+  "localGate": "accepted",
+  "bytes": 217,
+  "slot": 537560284,
+  "err": "InvalidAccountForFee",
+  "units": 0,
+  "logs": []
+}

@@ -1,0 +1,86 @@
+{
+  "manifest": {
+    "schema": "oracle/release/1",
+    "version": "0.5.0",
+    "program": "7138e521a521cf45b6464f7cb2162f9fa7e17232389487564521dd33bc81c261",
+    "files": [
+      {
+        "path": "package.json",
+        "sha256": "ee0f8a8766eed6eaadb0f2a4d825ef36a3c88f0f6d8fa6a7ed561c9b47ad2c55"
+      },
+      {
+        "path": "src/compiler.mjs",
+        "sha256": "0adae945aa082aa179bd0331d222a6ea8d915493dc1d2b8bb100f5eff4b386ad"
+      },
+      {
+        "path": "src/evidence.mjs",
+        "sha256": "85000e221ff88662a0eca89c96d57360884731b4237e980f6f3b332152e64c44"
+      },
+      {
+        "path": "src/index.mjs",
+        "sha256": "b539971397e46b27380e92be3d76690a106f3b49ad7e560e1edfa161af7ae03a"
+      },
+      {
+        "path": "src/passport.mjs",
+        "sha256": "336c210113f721603d8ea69a5018a7145576f085f219ad757a17a6118313484f"
+      },
+      {
+        "path": "src/fleet.mjs",
+        "sha256": "aa65be2c6209354f4ffbed1678d4b58df5812c40f41d9ae849444fd927804044"
+      },
+      {
+        "path": "agents/stdio.mjs",
+        "sha256": "574badcfb1f2933cd1cf8f94bde474ca8e96f0f95038775f18f5adc740ed8c02"
+      },
+      {
+        "path": "circuits/base.circom",
+        "sha256": "61a951277f0f3846b5c8cd007a4dd5dc29ab97485422b1141de6c39f5562e214"
+      },
+      {
+        "path": "examples/reserve.zko",
+        "sha256": "8a0431d80d99b9e82a89f2c008b0f56f594f8ae92ef22e1dd2394c54a14aee9e"
+      },
+      {
+        "path": "formal/Gate.lean",
+        "sha256": "81b8828caef6c2ef9c7dbe298dc3e63850d79f8ec43066335f643944cda6e90b"
+      },
+      {
+        "path": "artifacts/program.id",
+        "sha256": "e87dec6ab3bebbb3bb3589b04aca97343c9f5f8613ebe2969e14288c3cbff9f4"
+      },
+      {
+        "path": "artifacts/policy.circom",
+        "sha256": "c2a2c85510077434e766f339b38b829deeca1e596390695064ee70f1da3e488b"
+      },
+      {
+        "path": "artifacts/policy.wasm",
+        "sha256": "b77a9522d4fc55e46cfb65fb03b3645c552b7251bed0f69d2636601832f18477"
+      },
+      {
+        "path": "artifacts/final.zkey",
+        "sha256": "c27fe4cb67657bae6e5fef096280eb3dbb99ea12570e6d38d477ab6c38671e45"
+      },
+      {
+        "path": "artifacts/vk.json",
+        "sha256": "8bf61efa97707238e43ed176d53eef103a56c625b2d30fa2031659cf34690b40"
+      }
+    ]
+  },
+  "fingerprint": "0cd6e3fbe3455c991e61a1db4d69a05854fe65a2a5993cf35b3eb76c0a759f92",
+  "evidence": {
+    "scope": "formal/Gate.lean · reservation model only",
+    "covered": [
+      "model.bounded",
+      "model.noReplay",
+      "model.revokedStops"
+    ],
+    "missing": [
+      "program.equivalence",
+      "deployment.identity"
+    ],
+    "action": "hold",
+    "authorizesPayment": false,
+    "issue": "Missing evidence for program.equivalence, deployment.identity. Supply a reproducible check, pinned revision and exact scope."
+  },
+  "authorizesPayment": false
+}
