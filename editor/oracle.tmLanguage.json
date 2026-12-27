@@ -1,0 +1,1 @@
+{"scopeName":"source.zko","patterns":[{"name":"comment.line.number-sign","match":"#.*$"},{"name":"keyword.control","match":"\\b(agent|network|from|to|limit|daily|minimum|requests|ttl|oracle|private|let|reveal|target|not|and|or)\\b"},{"name":"support.function","match":"\\b(lower_median|count_at_least)\\b"},{"name":"constant.numeric","match":"\\b[0-9]+\\b"}]}

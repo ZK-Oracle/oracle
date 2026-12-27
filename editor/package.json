@@ -1,0 +1,1 @@
+{"name":"oracle-syntax","publisher":"zkoracle","version":"0.5.0","engines":{"vscode":"^1.80.0"},"contributes":{"languages":[{"id":"zko","extensions":[".oracle",".zko"],"aliases":["Oracle Policy"]}],"grammars":[{"language":"zko","scopeName":"source.zko","path":"./oracle.tmLanguage.json"}]}}
