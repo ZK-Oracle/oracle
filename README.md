@@ -1,4 +1,6 @@
-# Oracle by ZKOracle
+![Oracle by ZKOracle — an astronaut overlooking a mint eclipse](oracle-eclipse.png)
+
+[Quickstart](#run-the-example) · [SDK reference](docs/sdk.md) · [Agent setup](docs/agents.md) · [Passport](docs/passport.md) · [Research](docs/ZKOracle-002.md) · [CI](https://github.com/ZK-Oracle/oracle/actions)
 
 **Give an agent permission to request a payment while keeping the wallet key outside the agent.**
 
@@ -80,6 +82,8 @@ The first command returns true. The last returns 146 remaining bytes for a hypot
 - [What to test before deployment](SECURITY.md)
 
 Run `npm pack` to build an installable SDK. In another Node project, install the resulting archive using `npm install --ignore-scripts ./zkoracle-oracle-0.5.0.tgz`. The package is private to prevent accidental registry publication. Run `node build.mjs` from a source checkout to build the offline predicate playground. Its older four-reading demo does not run the agent gate.
+
+![An astronaut approaching the lunar radio observatory](oracle-observatory.png)
 
 ## Status
 
