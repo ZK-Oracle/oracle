@@ -1,0 +1,8 @@
+namespace oracle.budget
+
+// Inputs validated on the host. Proposed SIMD-0759, one instruction.
+@export("oracle_bytes")
+pub fn oracle_bytes(signers: u32, accounts: u32, payload: u32) -> u32 {
+    let addresses = signers + accounts + 1
+    42 + 32 * addresses + 4 + (addresses - 2) + payload + 3734 * signers
+}
